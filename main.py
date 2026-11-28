@@ -36,7 +36,17 @@ class Integral(Term):
         """
 
         integrated_term = self.search_for_trivial_antiderivative()
-        return integrated_term
+
+        if integrated_term is not None:
+            # integral is indefinite
+            if self.limits is None:
+                return Term(integrated_term, self.placeholder_integrals)
+
+            # evaluate antiderivative against limits
+            lower = integrated_term.subs(self.integrand, self.limits[0])
+            higher = integrated_term.subs(self.integrand, self.limits[1])
+            return Term(higher - lower, self.placeholder_integrals)
+        return None
 
     def search_for_trivial_antiderivative(self):
         """
