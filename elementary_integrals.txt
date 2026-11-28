@@ -1,0 +1,4 @@
+e^x : e^x
+sin(x) : -cos(x)
+cos(x) : sin(x)
+1/x : ln(x)
