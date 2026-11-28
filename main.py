@@ -41,7 +41,7 @@ class Integral(Term):
     def search_for_trivial_antiderivative(self):
         """
         Searches for a known antiderivative.
-        :return: The Antiderivative as Term. (None if none exist)
+        :return: The Antiderivative as sympy Term. (None if none exist)
         """
 
         polynomial = self.check_for_trivial_polynomial()
@@ -49,7 +49,6 @@ class Integral(Term):
             return polynomial
 
         return None
-
 
     def check_for_trivial_polynomial(self):
         """
@@ -71,7 +70,6 @@ class Integral(Term):
 
         new_exp = self.symbolic.exp + 1
         return sympy.Rational(1, new_exp) * self.symbolic.base**new_exp
-
 
 if __name__ == '__main__':
     test_term = X_SYMBOL**4
